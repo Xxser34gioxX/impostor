@@ -1,0 +1,40 @@
+{
+  "normal": [
+    "Yo nunca he fingido que entendía algo para no preguntar.",
+    "Yo nunca he llegado tarde por quedarme dormido.",
+    "Yo nunca he olvidado el cumpleaños de alguien cercano.",
+    "Yo nunca he cantado a pleno pulmón cuando estaba solo.",
+    "Yo nunca he enviado un mensaje al chat equivocado.",
+    "Yo nunca he visto una serie entera en un solo fin de semana.",
+    "Yo nunca he dicho que me gustaba una comida para quedar bien.",
+    "Yo nunca he buscado mi propio nombre en internet.",
+    "Yo nunca he inventado una excusa para cancelar un plan.",
+    "Yo nunca he bailado delante del espejo.",
+    "Yo nunca he vuelto a ver una película porque no recordaba el final.",
+    "Yo nunca he hablado solo en voz alta."
+  ],
+  "picante": [
+    "Yo nunca he tenido un crush por alguien de este grupo.",
+    "Yo nunca he coqueteado para conseguir algo.",
+    "Yo nunca he enviado un mensaje y me he arrepentido al instante.",
+    "Yo nunca he tenido una cita que salió muy distinta a lo esperado.",
+    "Yo nunca he dado un beso en una primera cita.",
+    "Yo nunca he tenido una cita a escondidas.",
+    "Yo nunca he sentido celos sin tener motivos.",
+    "Yo nunca he usado una aplicación para ligar.",
+    "Yo nunca he dicho que alguien me gustaba y luego me he echado atrás.",
+    "Yo nunca he vuelto a escribir a alguien con quien había perdido el contacto."
+  ],
+  "muyPicante": [
+    "Yo nunca he mandado un mensaje subido de tono.",
+    "Yo nunca he tenido una aventura de una noche.",
+    "Yo nunca he besado a dos personas en la misma noche.",
+    "Yo nunca he tenido una relación secreta.",
+    "Yo nunca he fantaseado con alguien que está en esta habitación.",
+    "Yo nunca he tenido una cita con alguien que acababa de conocer esa noche.",
+    "Yo nunca he vuelto con una expareja.",
+    "Yo nunca he ocultado una cita a mis amigos.",
+    "Yo nunca he tenido una cita que terminó con un beso inesperado.",
+    "Yo nunca he tenido que inventar una excusa después de una cita."
+  ]
+}
