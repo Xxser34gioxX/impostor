@@ -96,7 +96,7 @@ export default function ImpostorRound({
             <div>
               <h1 className="text-2xl font-bold">Juego del Impostor</h1>
               <p className="text-sm text-slate-600">
-                Preguntas y respuestas reveladas
+                Respuestas reveladas
               </p>
             </div>
             <div className="flex gap-2">

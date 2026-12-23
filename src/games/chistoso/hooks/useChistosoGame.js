@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import QUESTIONS from "../data/questions.json";
 
 const MIN_PLAYERS = 3;
+const QUESTION_POOLS = {
+  ...QUESTIONS,
+  todos: [...QUESTIONS.normal, ...QUESTIONS.picante, ...QUESTIONS.absurdo],
+};
 
 function createPlayers(count = 4) {
   return Array.from({ length: count }, (_, index) => ({
@@ -81,7 +85,7 @@ export function useChistosoGame() {
       return;
     }
 
-    const picked = chooseQuestion(QUESTIONS[mode], usedQuestions, question);
+    const picked = chooseQuestion(QUESTION_POOLS[mode], usedQuestions, question);
     const order = shuffle(players.map((player) => player.id));
     setQuestion(picked.question);
     setUsedQuestions(picked.usedQuestions);

@@ -3,6 +3,8 @@ node_modules/
 /dist/
 /android/
 .env
+*.keystore
+*.jks
 .DS_Store
 .vscode/
 .idea/

@@ -11,6 +11,7 @@ import ChistosoScreen from './games/chistoso/ui/ChistosoScreen';
 import FarthestNumberGameScreen from './games/farthestNumber/ui/FarthestNumberGameScreen';
 import FlagQuizScreen from './games/flagQuiz/ui/FlagQuizScreen';
 import mojitoVideo from './img/mojito.mp4';
+import AppUpdatePrompt from './ui/AppUpdatePrompt';
 
 function PlaceholderGame({ title, onBack }) {
   return (
@@ -79,6 +80,7 @@ export default function App() {
       <div className="relative z-10 mx-auto min-h-screen max-w-2xl p-4">
         <NavHost route={currentRoute} routes={routes} />
       </div>
+      <AppUpdatePrompt />
     </div>
   );
 }

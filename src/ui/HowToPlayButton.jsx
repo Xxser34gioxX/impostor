@@ -53,7 +53,7 @@ const GAME_RULES = {
   chistoso: {
     title: "El Chistoso",
     steps: [
-      "Elegid jugadores y un modo: Normal, Picante o Absurdo.",
+      "Elegid jugadores y un modo: Normal, Picante, Absurdo o Todos para mezclar todas las categorías.",
       "Cada jugador responde en privado a la misma pregunta.",
       "Después, todos votan anónimamente la respuesta que más gracia les hace; también se puede votar la propia.",
       "Cada voto da 100 puntos a quien escribió la respuesta. Quien tenga menos votos paga el doble; si hay empate en el mínimo, la ruleta decide.",

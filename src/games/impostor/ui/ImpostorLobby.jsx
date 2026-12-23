@@ -21,9 +21,24 @@ export default function ImpostorLobby({
   }
 
   return (
-    <div className="space-y-4 rounded-2xl border bg-white/80 p-4 pb-24 shadow sm:pb-4">
+    <div className="space-y-5 rounded-3xl border border-white/60 bg-gradient-to-br from-white/95 to-slate-50/90 p-4 pb-24 shadow-2xl sm:pb-4">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Juego del Impostor</h1>
+        <div className="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl"
+          >
+            🕵️
+          </span>
+          <div>
+            <h1 className="text-2xl font-black text-slate-900">
+              Juego del Impostor
+            </h1>
+            <p className="text-sm text-slate-600">
+              Preparad la partida y elegid el modo.
+            </p>
+          </div>
+        </div>
         <div className="flex w-full flex-wrap justify-end gap-2 sm:w-auto">
           {settings.gameMode === "words" && (
             <button
@@ -43,43 +58,47 @@ export default function ImpostorLobby({
         </div>
       </header>
 
-      <section>
-        <div className="mb-2 grid grid-cols-[1fr_auto_auto] gap-3 px-2 text-sm font-bold">
-          <span className="text-blue-700">Jugadores</span>
-          <span className="text-amber-700">Puntos</span>
-          <span className="text-green-700">Acciones</span>
-        </div>
-        <div className="max-h-64 space-y-2 overflow-auto rounded-2xl border bg-white/50 p-2">
+      <section className="space-y-3 rounded-2xl border border-blue-100 bg-white/65 p-3">
+        <header className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="font-black text-slate-900">Jugadores</h2>
+            <p className="text-xs text-slate-600">
+              {players.length} participantes · {MIN_PLAYERS} como mínimo
+            </p>
+          </div>
+          <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-900">
+            Puntos
+          </span>
+        </header>
+        <div className="max-h-64 space-y-2 overflow-auto rounded-xl pr-1">
           {players.map((player) => (
-            <div key={player.id} className="flex items-center gap-2">
+            <div
+              key={player.id}
+              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-2 shadow-sm"
+            >
               <label className="min-w-0 flex-1">
-                <span className="block text-xs text-slate-500">ID: {player.id}</span>
+                <span className="mb-1 block text-xs font-bold text-slate-500">
+                  Jugador {player.id}
+                </span>
                 <input
                   value={player.name}
                   onChange={(event) =>
                     actions.updatePlayer(player.id, { name: event.target.value })
                   }
-                  className="w-full rounded bg-blue-100 px-2 py-1 font-semibold text-slate-900"
+                  className="w-full rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 font-semibold text-slate-900 outline-none focus:border-blue-400"
                   aria-label={`Nombre del jugador ${player.id}`}
                 />
               </label>
-              <span className="min-w-14 rounded border border-amber-300 bg-amber-100 px-2 py-1 text-center font-bold text-amber-950">
+              <span className="min-w-12 rounded-xl bg-amber-100 px-2 py-2 text-center font-black text-amber-950">
                 {player.points}
               </span>
-              <button
-                onClick={actions.addPlayer}
-                className="rounded bg-green-200 px-3 py-1 font-bold hover:bg-green-300"
-                aria-label="Añadir jugador"
-              >
-                +
-              </button>
               {players.length > MIN_PLAYERS && (
                 <button
                   onClick={() => actions.removePlayer(player.id)}
-                  className="rounded bg-rose-200 px-3 py-1 font-bold text-rose-950 hover:bg-rose-300"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-100 text-xl font-bold text-rose-800 transition hover:bg-rose-200"
                   aria-label={`Quitar ${player.name}`}
                 >
-                  -
+                  −
                 </button>
               )}
             </div>
@@ -88,21 +107,21 @@ export default function ImpostorLobby({
         <div className="mt-2 flex gap-2">
           <button
             onClick={actions.addPlayer}
-            className="flex-1 rounded bg-blue-600 px-3 py-2 font-semibold text-white hover:bg-blue-700"
+            className="flex-1 rounded-xl bg-blue-600 px-3 py-3 font-bold text-white shadow-sm transition hover:bg-blue-700"
           >
-            Añadir jugador
+            + Añadir jugador
           </button>
           <button
             onClick={resetNames}
-            className="flex-1 rounded bg-amber-400 px-3 py-2 font-semibold text-slate-950 hover:bg-amber-500"
+            className="flex-1 rounded-xl bg-amber-100 px-3 py-3 font-bold text-amber-950 transition hover:bg-amber-200"
           >
             Restablecer nombres
           </button>
         </div>
       </section>
 
-      <section className="space-y-3 rounded-xl bg-white/60 p-3">
-        <h2 className="font-bold underline underline-offset-4">Opciones</h2>
+      <section className="space-y-3 rounded-2xl border border-slate-200 bg-white/65 p-4">
+        <h2 className="text-lg font-black text-slate-900">Opciones de partida</h2>
         <label className="flex items-center justify-between gap-3">
           <span>Modo de juego</span>
           <select

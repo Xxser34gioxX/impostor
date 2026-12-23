@@ -9,6 +9,7 @@ const MODES = [
   { id: "normal", title: "Normal", description: "Humor cotidiano para todo el grupo." },
   { id: "picante", title: "Picante", description: "Preguntas de coqueteo y situaciones atrevidas." },
   { id: "absurdo", title: "Absurdo", description: "Preguntas disparatadas y respuestas surrealistas." },
+  { id: "todos", title: "Todos", description: "Preguntas de todas las categorías." },
 ];
 
 function GameHeader({ onBack, subtitle }) {

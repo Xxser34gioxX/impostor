@@ -16,6 +16,32 @@
     "impostor": "¿Qué película pondrías para una noche con amigos?"
   },
   {
+    "normal": "¿Cuántas veces por semana tienes relaciones sexuales?",
+    "impostor": "¿Cuántas veces por semana te masturbas?",
+    "offensive": true
+  },
+  {
+    "normal": "¿Cuánto tiempo debería durar una buena masturbación?",
+    "impostor": "¿Cuánto tiempo debería durar una buena sesión de sexo?",
+    "offensive": true
+  },
+  {
+    "normal": "¿Un buen polvo cuánto tiene que durar?",
+    "impostor": "¿Cuánto deberían durar unos buenos preliminares?",
+    "offensive": true
+  },
+  {
+    "normal": "¿Con cuántas personas has tenido relaciones sexuales?",
+    "impostor": "¿Con cuántas personas te has liado?",
+    "offensive": true
+  },
+  {
+    "normal": "¿Qué nombre le pondrías a tu pareja para llamarla en medio del acto?",
+    "impostor": "¿Qué apodo te gustaría que tu pareja usara para llamarte en un momento íntimo?",
+    "offensive": true
+  },
+
+  {
     "normal": "¿Qué objeto no debería faltar en una casa?",
     "impostor": "¿Qué objeto no debería faltar en una cocina?"
   },
