@@ -21,10 +21,10 @@ export default function ImpostorLobby({
   }
 
   return (
-    <div className="space-y-4 rounded-2xl border bg-white/80 p-4 shadow">
-      <header className="flex items-center justify-between gap-3">
+    <div className="space-y-4 rounded-2xl border bg-white/80 p-4 pb-24 shadow sm:pb-4">
+      <header className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Juego del Impostor</h1>
-        <div className="flex gap-2">
+        <div className="flex w-full flex-wrap justify-end gap-2 sm:w-auto">
           {settings.gameMode === "words" && (
             <button
               onClick={onOpenCategories}
@@ -273,20 +273,22 @@ export default function ImpostorLobby({
         </p>
       )}
 
-      <div className="flex gap-2">
-        <button
-          onClick={actions.startRoundWithAnimation}
-          className="flex-1 rounded-lg bg-green-600 px-3 py-3 font-bold text-white hover:bg-green-700"
-        >
-          Iniciar partida
-        </button>
-        <button
-          onClick={() => actions.setModal("finalResults")}
-          disabled={!players.some((player) => player.points > 0)}
-          className="flex-1 rounded-lg bg-amber-500 px-3 py-3 font-bold text-white enabled:hover:bg-amber-600 disabled:cursor-not-allowed disabled:bg-slate-400"
-        >
-          Resultado final
-        </button>
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 p-3 shadow-lg backdrop-blur-sm sm:static sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none">
+        <div className="mx-auto flex max-w-2xl gap-2">
+          <button
+            onClick={actions.startRoundWithAnimation}
+            className="flex-1 rounded-lg bg-green-600 px-3 py-3 font-bold text-white hover:bg-green-700"
+          >
+            Iniciar partida
+          </button>
+          <button
+            onClick={() => actions.setModal("finalResults")}
+            disabled={!players.some((player) => player.points > 0)}
+            className="flex-1 rounded-lg bg-amber-500 px-3 py-3 font-bold text-white enabled:hover:bg-amber-600 disabled:cursor-not-allowed disabled:bg-slate-400"
+          >
+            Resultado final
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import HomeRoulette from "./HomeRoulette";
 
 const GAMES = [
   {
@@ -151,119 +152,125 @@ export default function HomeScreen({ onNavigate }) {
       });
 
   return (
-    <main className="flex h-[calc(100dvh-2rem)] flex-col gap-3">
-      <header className="shrink-0 pt-1 text-center">
-        <h1 className="text-2xl font-black text-white drop-shadow sm:text-3xl">
-          Elige un juego
-        </h1>
-      </header>
+    <>
+      <main className="flex h-[calc(100dvh-2rem)] flex-col gap-3">
+        <header className="shrink-0 pt-1 pr-12 text-center">
+          <h1 className="text-2xl font-black text-white drop-shadow sm:text-3xl">
+            Elige un juego
+          </h1>
+        </header>
 
-      <details className="group shrink-0 rounded-2xl border border-white/50 bg-white/85 p-3 shadow-lg backdrop-blur-sm">
-        <summary className="flex cursor-pointer list-none items-center justify-between font-bold text-slate-800">
-          <span>Filtro</span>
-          <span
-            aria-hidden="true"
-            className="transition-transform group-open:rotate-180"
-          >
-            ▾
-          </span>
-        </summary>
-        <div className="mt-3 space-y-3 border-t border-slate-200 pt-3">
-          <fieldset>
-            <legend className="mb-2 text-sm font-bold text-slate-800">
-              Modo de juego
-            </legend>
-            <div className="flex flex-wrap gap-2">
-              {MODES.map((mode) => (
-                <label
-                  key={mode.id}
-                  className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 font-semibold transition ${
-                    selectedModes.includes(mode.id)
-                      ? "border-blue-500 bg-blue-50 text-blue-950"
-                      : "border-slate-200 bg-white text-slate-600"
-                  }`}
-                >
+        <details className="group shrink-0 rounded-2xl border border-white/50 bg-white/85 p-3 shadow-lg backdrop-blur-sm">
+          <summary className="flex cursor-pointer list-none items-center justify-between font-bold text-slate-800">
+            <span>Filtro</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform group-open:rotate-180"
+            >
+              ▾
+            </span>
+          </summary>
+          <div className="mt-3 space-y-3 border-t border-slate-200 pt-3">
+            <fieldset>
+              <legend className="mb-2 text-sm font-bold text-slate-800">
+                Modo de juego
+              </legend>
+              <div className="flex flex-wrap gap-2">
+                {MODES.map((mode) => (
+                  <label
+                    key={mode.id}
+                    className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 font-semibold transition ${
+                      selectedModes.includes(mode.id)
+                        ? "border-blue-500 bg-blue-50 text-blue-950"
+                        : "border-slate-200 bg-white text-slate-600"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={selectedModes.includes(mode.id)}
+                      onChange={() => toggleMode(mode.id)}
+                      className="h-4 w-4 accent-blue-600"
+                    />
+                    {mode.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend className="mb-2 text-sm font-bold text-slate-800">
+                Número de personas
+              </legend>
+              <div className="grid grid-cols-2 gap-3">
+                <label className="space-y-1 text-sm font-semibold text-slate-700">
+                  <span className="block">Mínimo</span>
                   <input
-                    type="checkbox"
-                    checked={selectedModes.includes(mode.id)}
-                    onChange={() => toggleMode(mode.id)}
-                    className="h-4 w-4 accent-blue-600"
+                    type="number"
+                    min="1"
+                    max="99"
+                    value={minimumPlayers}
+                    onChange={(event) => setMinimumPlayers(event.target.value)}
+                    aria-label="Mínimo de personas"
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900"
                   />
-                  {mode.label}
                 </label>
+                <label className="space-y-1 text-sm font-semibold text-slate-700">
+                  <span className="block">Máximo</span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="99"
+                    value={maximumPlayers}
+                    onChange={(event) => setMaximumPlayers(event.target.value)}
+                    aria-label="Máximo de personas"
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900"
+                  />
+                </label>
+              </div>
+              {invalidRange && (
+                <p
+                  className="mt-2 text-sm font-semibold text-rose-700"
+                  role="alert"
+                >
+                  El máximo debe ser igual o mayor que el mínimo.
+                </p>
+              )}
+            </fieldset>
+          </div>
+        </details>
+
+        <section
+          aria-label="Juegos disponibles"
+          className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-white/40 bg-black/10 shadow-inner"
+        >
+          {filteredGames.length > 0 ? (
+            <div className="grid grid-cols-2 gap-3 p-3">
+              {filteredGames.map((game) => (
+                <button
+                  key={game.id}
+                  onClick={() => onNavigate(game.id)}
+                  className={`flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl p-3 text-center font-bold text-white shadow transition active:scale-[0.98] ${game.style}`}
+                >
+                  <span aria-hidden="true" className="text-3xl">
+                    {game.icon}
+                  </span>
+                  <span className="text-base leading-tight sm:text-lg">
+                    {game.label}
+                  </span>
+                  <span className="text-xs font-semibold opacity-90">
+                    {formatGameAvailability(game)}
+                  </span>
+                </button>
               ))}
             </div>
-          </fieldset>
-
-          <fieldset>
-            <legend className="mb-2 text-sm font-bold text-slate-800">
-              Número de personas
-            </legend>
-            <div className="grid grid-cols-2 gap-3">
-              <label className="space-y-1 text-sm font-semibold text-slate-700">
-                <span className="block">Mínimo</span>
-                <input
-                  type="number"
-                  min="1"
-                  max="99"
-                  value={minimumPlayers}
-                  onChange={(event) => setMinimumPlayers(event.target.value)}
-                  aria-label="Mínimo de personas"
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900"
-                />
-              </label>
-              <label className="space-y-1 text-sm font-semibold text-slate-700">
-                <span className="block">Máximo</span>
-                <input
-                  type="number"
-                  min="1"
-                  max="99"
-                  value={maximumPlayers}
-                  onChange={(event) => setMaximumPlayers(event.target.value)}
-                  aria-label="Máximo de personas"
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900"
-                />
-              </label>
-            </div>
-            {invalidRange && (
-              <p className="mt-2 text-sm font-semibold text-rose-700" role="alert">
-                El máximo debe ser igual o mayor que el mínimo.
-              </p>
-            )}
-          </fieldset>
-        </div>
-      </details>
-
-      <section
-        aria-label="Juegos disponibles"
-        className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-white/40 bg-black/10 shadow-inner"
-      >
-        {filteredGames.length > 0 ? (
-          <div className="grid grid-cols-2 gap-3 p-3">
-            {filteredGames.map((game) => (
-              <button
-                key={game.id}
-                onClick={() => onNavigate(game.id)}
-                className={`flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl p-3 text-center font-bold text-white shadow transition active:scale-[0.98] ${game.style}`}
-              >
-                <span aria-hidden="true" className="text-3xl">
-                  {game.icon}
-                </span>
-                <span className="text-base leading-tight sm:text-lg">
-                  {game.label}
-                </span>
-                <span className="text-xs font-semibold opacity-90">
-                  {formatGameAvailability(game)}
-                </span>
-              </button>
-            ))}
-          </div>
-        ) : (
-          <p className="p-6 text-center font-semibold text-white drop-shadow">
-            No hay juegos que coincidan con esos filtros.
-          </p>
-        )}
-      </section>
-    </main>
+          ) : (
+            <p className="p-6 text-center font-semibold text-white drop-shadow">
+              No hay juegos que coincidan con esos filtros.
+            </p>
+          )}
+        </section>
+      </main>
+      <HomeRoulette />
+    </>
   );
 }

@@ -123,9 +123,6 @@ export default function ImpostorRound({
                   <h2 className="font-bold text-slate-900">
                     {player?.name}
                   </h2>
-                  <p className="text-sm text-slate-600">
-                    Pregunta: <strong>{submission.question}</strong>
-                  </p>
                   <p className="break-words rounded-lg bg-blue-50 p-3 font-semibold text-slate-900">
                     {submission.answer}
                   </p>
@@ -164,14 +161,6 @@ export default function ImpostorRound({
                   );
                 })}
               </ul>
-              <p>
-                Pregunta del grupo:{" "}
-                <strong>{round.questions.normal}</strong>
-              </p>
-              <p>
-                Pregunta alternativa:{" "}
-                <strong>{round.questions.impostor}</strong>
-              </p>
             </section>
           )}
 

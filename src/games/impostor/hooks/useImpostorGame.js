@@ -194,12 +194,9 @@ export function useImpostorGame() {
     }
 
     const isImpostor = round.impostorIds.includes(playerId);
-    const question = isImpostor
-      ? round.questions.impostor
-      : round.questions.normal;
     const nextAnswers = [
       ...questionAnswers,
-      { playerId, question, answer: answer.trim() },
+      { playerId, answer: answer.trim() },
     ];
     setQuestionAnswers(nextAnswers);
     setPlayers((previous) =>
