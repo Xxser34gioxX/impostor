@@ -1,11 +1,12 @@
-const CACHE_NAME = 'impostor-v2';
+const CACHE_NAME = 'impostor-0.1.1';
+const APP_BASE_URL = self.registration.scope;
+const INDEX_URL = new URL('index.html', APP_BASE_URL).href;
 const PRECACHE_URLS = [
-  '/',
-  '/index.html',
-  '/manifest.json'
+  APP_BASE_URL,
+  INDEX_URL,
+  new URL('manifest.json', APP_BASE_URL).href
 ];
 
-// A runtime cache for other requests (assets, API calls, etc.)
 const RUNTIME = 'impostor-runtime';
 
 // Install event - cache files
@@ -23,7 +24,11 @@ self.addEventListener('activate', event => {
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames.map(cacheName => {
-          if (cacheName !== CACHE_NAME) {
+          if (
+            cacheName.startsWith('impostor-') &&
+            cacheName !== CACHE_NAME &&
+            cacheName !== RUNTIME
+          ) {
             return caches.delete(cacheName);
           }
         })
@@ -40,28 +45,27 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(event.request.url);
 
-  // Same-origin requests: try cache first, then network fallback
+  // Prefer the current app version; use cached content when offline.
   if (url.origin === location.origin) {
     event.respondWith(
-      caches.match(event.request).then(cachedResponse => {
-        if (cachedResponse) return cachedResponse;
+      caches.open(RUNTIME).then(async cache => {
+        try {
+          const networkResponse = await fetch(event.request);
+          if (networkResponse && networkResponse.status === 200) {
+            cache.put(event.request, networkResponse.clone()).catch(error => {
+              console.warn('No se pudo guardar la respuesta en caché:', error);
+            });
+          }
+          return networkResponse;
+        } catch (error) {
+          const cachedResponse = await caches.match(event.request);
+          if (cachedResponse) return cachedResponse;
 
-        return caches.open(RUNTIME).then(cache => {
-          return fetch(event.request).then(networkResponse => {
-            // Don't cache opaque or error responses
-            if (networkResponse && networkResponse.status === 200) {
-              try {
-                cache.put(event.request, networkResponse.clone());
-              } catch (e) {
-                // Some requests might be cross-origin or invalid to cache
-              }
-            }
-            return networkResponse;
-          }).catch(() => {
-            // If both network and cache fail, show index.html for SPA navigation
-            return caches.match('/index.html');
-          });
-        });
+          const appShell = await caches.match(INDEX_URL);
+          if (appShell) return appShell;
+
+          throw error;
+        }
       })
     );
   } else {
