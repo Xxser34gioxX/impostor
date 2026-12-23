@@ -1,11 +1,13 @@
 import React from "react";
 import { MIN_PLAYERS } from "../logic/config";
+import HowToPlayButton from "../../../ui/HowToPlayButton";
 
 export default function ImpostorLobby({
   players,
   settings,
   allCategories,
   categoryCounts,
+  filteredQuestions,
   actions,
   onBack,
   onOpenCategories,
@@ -23,12 +25,15 @@ export default function ImpostorLobby({
       <header className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Juego del Impostor</h1>
         <div className="flex gap-2">
-          <button
-            onClick={onOpenCategories}
-            className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
-          >
-            Ver categorías
-          </button>
+          {settings.gameMode === "words" && (
+            <button
+              onClick={onOpenCategories}
+              className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+            >
+              Ver categorías
+            </button>
+          )}
+          <HowToPlayButton gameId="impostor" />
           <button
             onClick={onBack}
             className="rounded-lg bg-slate-800 px-3 py-2 text-sm text-white"
@@ -99,26 +104,30 @@ export default function ImpostorLobby({
       <section className="space-y-3 rounded-xl bg-white/60 p-3">
         <h2 className="font-bold underline underline-offset-4">Opciones</h2>
         <label className="flex items-center justify-between gap-3">
-          <span>Mostrar categoría a todos</span>
-          <input
-            type="checkbox"
-            checked={settings.showClassForAll}
-            onChange={(event) => actions.setShowClassForAll(event.target.checked)}
-            className="h-4 w-4"
-          />
-        </label>
-
-        <label className="flex items-center justify-between gap-3">
-          <span>Sentido de las cartas</span>
+          <span>Modo de juego</span>
           <select
-            value={settings.gameDirection}
-            onChange={(event) => actions.setGameDirection(event.target.value)}
+            value={settings.gameMode}
+            onChange={(event) => actions.setGameMode(event.target.value)}
             className="rounded bg-slate-50 px-2 py-1"
           >
-            <option value="LTR">Izquierda a derecha</option>
-            <option value="RTL">Derecha a izquierda</option>
+            <option value="words">Palabras</option>
+            <option value="questions">Preguntas</option>
           </select>
         </label>
+
+        {settings.gameMode === "words" && (
+          <label className="flex items-center justify-between gap-3">
+            <span>Mostrar categoría a todos</span>
+            <input
+              type="checkbox"
+              checked={settings.showClassForAll}
+              onChange={(event) =>
+                actions.setShowClassForAll(event.target.checked)
+              }
+              className="h-4 w-4"
+            />
+          </label>
+        )}
 
         {!settings.randomImpostors && (
           <label className="flex items-center justify-between gap-3">
@@ -203,7 +212,11 @@ export default function ImpostorLobby({
       </section>
 
       <label className="flex items-center justify-between gap-3 rounded-xl border border-green-200 bg-green-50 p-3 font-semibold">
-        <span>Modo Light (sin palabras ofensivas)</span>
+        <span>{`Modo Light (${
+          settings.gameMode === "questions"
+            ? "sin preguntas ofensivas"
+            : "sin palabras ofensivas"
+        })`}</span>
         <input
           type="checkbox"
           checked={settings.lightMode}
@@ -212,44 +225,53 @@ export default function ImpostorLobby({
         />
       </label>
 
-      <section>
-        <h2 className="text-sm font-bold uppercase text-blue-700">
-          Categorías para esta partida
-        </h2>
-        <div className="mt-2 rounded-lg border bg-white/50 p-2">
-          <div className="mb-2 flex gap-2">
-            <button
-              onClick={actions.selectAllCategories}
-              className="rounded bg-green-300 px-2 py-1 text-sm font-semibold"
-            >
-              Seleccionar todo
-            </button>
-            <button
-              onClick={actions.clearAllCategories}
-              className="rounded bg-rose-300 px-2 py-1 text-sm font-semibold"
-            >
-              Limpiar
-            </button>
-          </div>
-          <div className="grid max-h-44 grid-cols-2 gap-2 overflow-auto">
-            {allCategories.map((category) => (
-              <label key={category} className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={settings.selectedCategories.includes(category)}
-                  onChange={() => actions.toggleCategory(category)}
-                />
-                <span className="text-xs font-bold uppercase text-blue-700">
-                  {category}{" "}
-                  <span className="font-normal text-slate-500">
-                    ({categoryCounts[category]})
+      {settings.gameMode === "words" ? (
+        <section>
+          <h2 className="text-sm font-bold uppercase text-blue-700">
+            Categorías para esta partida
+          </h2>
+          <div className="mt-2 rounded-lg border bg-white/50 p-2">
+            <div className="mb-2 flex gap-2">
+              <button
+                onClick={actions.selectAllCategories}
+                className="rounded bg-green-300 px-2 py-1 text-sm font-semibold"
+              >
+                Seleccionar todo
+              </button>
+              <button
+                onClick={actions.clearAllCategories}
+                className="rounded bg-rose-300 px-2 py-1 text-sm font-semibold"
+              >
+                Limpiar
+              </button>
+            </div>
+            <div className="grid max-h-44 grid-cols-2 gap-2 overflow-auto">
+              {allCategories.map((category) => (
+                <label key={category} className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={settings.selectedCategories.includes(category)}
+                    onChange={() => actions.toggleCategory(category)}
+                  />
+                  <span className="text-xs font-bold uppercase text-blue-700">
+                    {category}{" "}
+                    <span className="font-normal text-slate-500">
+                      ({categoryCounts[category]})
+                    </span>
                   </span>
-                </span>
-              </label>
-            ))}
+                </label>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <p className="rounded-lg bg-white/60 p-3 text-sm text-slate-700">
+          {filteredQuestions.length} pares de preguntas disponibles
+          {settings.lightMode
+            ? " (solo preguntas no ofensivas)."
+            : " (preguntas normales y ofensivas)."}
+        </p>
+      )}
 
       <div className="flex gap-2">
         <button

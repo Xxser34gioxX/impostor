@@ -5,6 +5,11 @@ import HomeScreen from './ui/HomeScreen';
 import VotingLobby from './games/AnonimusGame/ui/VotingLobby';
 import VotingScreen from './games/AnonimusGame/ui/VotingScreen';
 import NeverHaveIEverScreen from './games/neverHaveIEver/ui/NeverHaveIEverScreen';
+import IntensityGameScreen from './games/intensityGame/ui/IntensityGameScreen';
+import MurderGameScreen from './games/murderGame/ui/MurderGameScreen';
+import ChistosoScreen from './games/chistoso/ui/ChistosoScreen';
+import FarthestNumberGameScreen from './games/farthestNumber/ui/FarthestNumberGameScreen';
+import FlagQuizScreen from './games/flagQuiz/ui/FlagQuizScreen';
 import mojitoVideo from './img/mojito.mp4';
 
 function PlaceholderGame({ title, onBack }) {
@@ -50,7 +55,11 @@ export default function App() {
       />
     ),
     game3: () => <NeverHaveIEverScreen onBack={popBack} />,
-    game4: () => <PlaceholderGame title="Juego 4" onBack={popBack} />,
+    game4: () => <IntensityGameScreen onBack={popBack} />,
+    game5: () => <MurderGameScreen onBack={popBack} />,
+    game6: () => <ChistosoScreen onBack={popBack} />,
+    game7: () => <FarthestNumberGameScreen onBack={popBack} />,
+    game8: () => <FlagQuizScreen onBack={popBack} />,
   };
 
   return (

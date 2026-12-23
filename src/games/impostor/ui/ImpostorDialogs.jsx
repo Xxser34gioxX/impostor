@@ -138,7 +138,14 @@ export function NoticeDialog({ onClose }) {
   );
 }
 
-export function VictoryDialog({ winner, players, onBackToLobby, onNextRound }) {
+export function VictoryDialog({
+  winner,
+  players,
+  onBackToLobby,
+  onNextRound,
+  isQuestionMode = false,
+  onFinishMatch,
+}) {
   const playersWon = winner === "players";
 
   return (
@@ -148,14 +155,22 @@ export function VictoryDialog({ winner, players, onBackToLobby, onNextRound }) {
           playersWon ? "text-green-700" : "text-rose-700"
         }`}
       >
-        {playersWon
-          ? "¡Habéis eliminado a todos los impostores!"
-          : "¡Los impostores ganan!"}
+        {isQuestionMode
+          ? playersWon
+            ? "¡Habéis eliminado al impostor!"
+            : "¡El impostor gana!"
+          : playersWon
+            ? "¡Habéis eliminado a todos los impostores!"
+            : "¡Los impostores ganan!"}
       </h2>
       <p className="mb-4 text-center text-slate-700">
-        {playersWon
-          ? "Solo reciben puntos los jugadores que siguen vivos."
-          : "Los impostores han sobrevivido y ganan la ronda."}
+        {isQuestionMode
+          ? playersWon
+            ? "Se suman 100 puntos a cada jugador."
+            : "Cada impostor recibe 300 puntos."
+          : playersWon
+            ? "Solo reciben puntos los jugadores que siguen vivos."
+            : "Los impostores han sobrevivido y ganan la ronda."}
       </p>
       <ul className="mb-5 max-h-48 space-y-1 overflow-auto rounded-lg border bg-slate-50 p-3">
         {players.map((player) => (
@@ -171,7 +186,7 @@ export function VictoryDialog({ winner, players, onBackToLobby, onNextRound }) {
           </li>
         ))}
       </ul>
-      <div className="flex justify-center gap-3">
+      <div className="flex flex-wrap justify-center gap-3">
         <button
           onClick={onBackToLobby}
           className="rounded bg-blue-600 px-4 py-2 font-semibold text-white"
@@ -184,6 +199,14 @@ export function VictoryDialog({ winner, players, onBackToLobby, onNextRound }) {
         >
           Siguiente partida
         </button>
+        {onFinishMatch && (
+          <button
+            onClick={onFinishMatch}
+            className="rounded bg-rose-600 px-4 py-2 font-semibold text-white"
+          >
+            Acabar partida (ruleta x3)
+          </button>
+        )}
       </div>
     </DialogFrame>
   );

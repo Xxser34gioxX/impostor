@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import QUESTIONS from "../data/questions.json";
+import HowToPlayButton from "../../../ui/HowToPlayButton";
 
 const MODES = [
   {
@@ -86,12 +87,15 @@ export default function NeverHaveIEverScreen({ onBack }) {
     <main className="space-y-4 rounded-2xl border border-white/50 bg-white/80 p-5 shadow-xl backdrop-blur-sm">
       <header className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-black text-slate-900">Yo nunca nunca</h1>
-        <button
-          onClick={onBack}
-          className="rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-900"
-        >
-          Inicio
-        </button>
+        <div className="flex gap-2">
+          <HowToPlayButton gameId="neverHaveIEver" />
+          <button
+            onClick={onBack}
+            className="rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-900"
+          >
+            Inicio
+          </button>
+        </div>
       </header>
 
       {phase === "lobby" ? (

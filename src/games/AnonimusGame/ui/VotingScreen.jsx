@@ -3,6 +3,7 @@ import { useVotingGame } from '../hooks/UseVotingGame';
 import VotingRound from './VotingRound';
 import VotingResults from './VotingResult';
 import RouletteModal from './RouletteModal';
+import HowToPlayButton from '../../../ui/HowToPlayButton';
 
 export default function VotingScreen({
   initialPlayers = [],
@@ -34,6 +35,7 @@ export default function VotingScreen({
           >
             Jugadores
           </button>
+          <HowToPlayButton gameId="votacion" />
           <button
             onClick={onBackHome}
             className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-sm"
@@ -91,6 +93,7 @@ export default function VotingScreen({
           roulette={roulette}
           onSpin={actions.spinRoulette}
           onBackToLobby={onBackToLobby}
+          gameId="votacion"
         />
       )}
     </div>

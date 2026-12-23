@@ -2,6 +2,7 @@ import React from "react";
 import { useImpostorGame } from "../hooks/useImpostorGame";
 import ImpostorLobby from "./ImpostorLobby";
 import ImpostorRound from "./ImpostorRound";
+import RouletteModal from "../../AnonimusGame/ui/RouletteModal";
 import {
   CategoriesDialog,
   FinalScoresDialog,
@@ -14,11 +15,16 @@ export default function ImpostorScreen({ onBack }) {
   const {
     allCategories,
     categoryCounts,
+    filteredQuestions,
     players,
     phase,
     round,
     modal,
     cardPlayerId,
+    questionTurnPlayer,
+    questionAnswers,
+    draftQuestionAnswer,
+    roulette,
     revealImpostors,
     revealStarter,
     settings,
@@ -27,12 +33,28 @@ export default function ImpostorScreen({ onBack }) {
 
   return (
     <div className="mx-auto max-w-2xl">
-      {phase === "playing" && round ? (
+      {phase === "roulette" ? (
+        <RouletteModal
+          roulette={roulette}
+          onSpin={actions.spinFinalRoulette}
+          onBackToLobby={actions.returnToLobby}
+          title="Ruleta final de perdedores"
+          description="Entre los tres con menos puntos; los empates en el corte también entran. Quien salga paga x3."
+          candidateScoreLabel="puntos"
+          paymentLabel="PAGA TRIPLE!"
+          paymentEmoji="🍺🍺🍺"
+          disableBackWhileSpinning
+          gameId="impostor"
+        />
+      ) : phase === "playing" && round ? (
         <ImpostorRound
           players={players}
           round={round}
           settings={settings}
           cardPlayerId={cardPlayerId}
+          questionTurnPlayer={questionTurnPlayer}
+          questionAnswers={questionAnswers}
+          draftQuestionAnswer={draftQuestionAnswer}
           revealImpostors={revealImpostors}
           revealStarter={revealStarter}
           actions={actions}
@@ -43,6 +65,7 @@ export default function ImpostorScreen({ onBack }) {
           settings={settings}
           allCategories={allCategories}
           categoryCounts={categoryCounts}
+          filteredQuestions={filteredQuestions}
           actions={actions}
           onBack={onBack}
           onOpenCategories={() => actions.setModal("categories")}
@@ -87,10 +110,21 @@ export default function ImpostorScreen({ onBack }) {
           winner={modal === "victory" ? "players" : "impostors"}
           players={players}
           onBackToLobby={actions.returnToLobby}
-          onNextRound={() => {
-            actions.setModal(null);
-            actions.startRoundWithAnimation();
-          }}
+          onNextRound={actions.nextRound}
+          isQuestionMode={round?.gameMode === "questions"}
+          onFinishMatch={
+            round?.gameMode === "questions"
+              ? () => {
+                  if (
+                    window.confirm(
+                      "Vas a acabar la partida y hacer la ruleta entre los tres jugadores con menos puntos (incluidos los empates en el corte). Quien salga paga x3. ¿Continuar?"
+                    )
+                  ) {
+                    actions.openFinalRoulette();
+                  }
+                }
+              : undefined
+          }
         />
       )}
     </div>

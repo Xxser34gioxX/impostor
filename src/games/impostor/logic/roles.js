@@ -1,8 +1,22 @@
 // src/games/impostor/logic/roles.js
 import { randInt } from '../../../componets/lib/random';
 
-export function pickRoundSetup({ players, wordPool, randomImpostors, numImpostors, minImpostors, maxImpostors }) {
-  const selectedWord = wordPool[randInt(wordPool.length)];
+export function pickRoundSetup({
+  players,
+  wordPool,
+  questionPool,
+  gameMode,
+  randomImpostors,
+  numImpostors,
+  minImpostors,
+  maxImpostors,
+}) {
+  const selectedWord =
+    gameMode === "words" ? wordPool[randInt(wordPool.length)] : null;
+  const selectedQuestions =
+    gameMode === "questions"
+      ? questionPool[randInt(questionPool.length)]
+      : null;
   const ids = players.map(p => p.id);
 
   const count = randomImpostors
@@ -17,6 +31,18 @@ export function pickRoundSetup({ players, wordPool, randomImpostors, numImpostor
     pool.splice(idx, 1);
   }
 
-  const startingPlayer = players[randInt(players.length)]?.name ?? null;
-  return { selectedWord, impostorIds, startingPlayer };
+  const startingIndex = randInt(players.length);
+  const startingPlayer = players[startingIndex] ?? null;
+  const answerOrder = [
+    ...players.slice(startingIndex),
+    ...players.slice(0, startingIndex),
+  ].map((player) => player.id);
+
+  return {
+    selectedWord,
+    selectedQuestions,
+    impostorIds,
+    startingPlayer: startingPlayer?.name ?? null,
+    answerOrder,
+  };
 }

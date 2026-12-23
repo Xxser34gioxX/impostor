@@ -1,0 +1,122 @@
+[
+  {
+    "id": "oxygen-freezing",
+    "question": "¿A qué temperatura se congela el oxígeno a presión atmosférica normal?",
+    "answer": -218.79,
+    "unit": "°C"
+  },
+  {
+    "id": "water-freezing",
+    "question": "¿A qué temperatura se congela el agua?",
+    "answer": 0,
+    "unit": "°C"
+  },
+  {
+    "id": "water-boiling",
+    "question": "¿A qué temperatura hierve el agua al nivel del mar?",
+    "answer": 100,
+    "unit": "°C"
+  },
+  {
+    "id": "light-speed",
+    "question": "¿Cuál es la velocidad de la luz en el vacío?",
+    "answer": 299792458,
+    "unit": "m/s"
+  },
+  {
+    "id": "adult-bones",
+    "question": "¿Cuántos huesos tiene aproximadamente un adulto?",
+    "answer": 206,
+    "unit": "huesos"
+  },
+  {
+    "id": "piano-keys",
+    "question": "¿Cuántas teclas tiene un piano estándar?",
+    "answer": 88,
+    "unit": "teclas"
+  },
+  {
+    "id": "solar-planets",
+    "question": "¿Cuántos planetas hay en el Sistema Solar?",
+    "answer": 8,
+    "unit": "planetas"
+  },
+  {
+    "id": "day-minutes",
+    "question": "¿Cuántos minutos tiene un día?",
+    "answer": 1440,
+    "unit": "minutos"
+  },
+  {
+    "id": "marathon-distance",
+    "question": "¿Cuál es la distancia oficial de una maratón?",
+    "answer": 42.195,
+    "unit": "km"
+  },
+  {
+    "id": "playing-cards",
+    "question": "¿Cuántas cartas tiene una baraja francesa estándar sin comodines?",
+    "answer": 52,
+    "unit": "cartas"
+  },
+  {
+    "id": "carbon-atomic-number",
+    "question": "¿Cuál es el número atómico del carbono?",
+    "answer": 6,
+    "unit": ""
+  },
+  {
+    "id": "gold-melting",
+    "question": "¿A qué temperatura se funde aproximadamente el oro?",
+    "answer": 1064.18,
+    "unit": "°C"
+  },
+  {
+    "id": "moon-gravity",
+    "question": "¿Cuál es la gravedad superficial aproximada de la Luna?",
+    "answer": 1.62,
+    "unit": "m/s²"
+  },
+  {
+    "id": "earth-radius",
+    "question": "¿Cuál es el radio medio de la Tierra?",
+    "answer": 6371,
+    "unit": "km"
+  },
+  {
+    "id": "moon-distance",
+    "question": "¿A qué distancia media está la Luna de la Tierra?",
+    "answer": 384400,
+    "unit": "km"
+  },
+  {
+    "id": "earth-age",
+    "question": "¿Qué edad tiene aproximadamente la Tierra?",
+    "answer": 4540000000,
+    "unit": "años"
+  },
+  {
+    "id": "octopus-hearts",
+    "question": "¿Cuántos corazones tiene un pulpo?",
+    "answer": 3,
+    "unit": "corazones"
+  },
+  {
+    "id": "million-zeroes",
+    "question": "¿Cuántos ceros tiene un millón?",
+    "answer": 6,
+    "unit": "ceros"
+  },
+  {
+    "id": "hexagon-sides",
+    "question": "¿Cuántos lados tiene un hexágono?",
+    "answer": 6,
+    "unit": "lados"
+  },
+  {
+    "id": "kilometer-meters",
+    "question": "¿Cuántos metros tiene un kilómetro?",
+    "answer": 1000,
+    "unit": "metros"
+  }
+]

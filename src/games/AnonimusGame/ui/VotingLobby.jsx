@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import HowToPlayButton from "../../../ui/HowToPlayButton";
 
 const MIN_PLAYERS = 3;
 
@@ -40,12 +41,15 @@ export default function VotingLobby({
           <h2 className="font-bold text-lg">Configurar jugadores</h2>
           <p className="text-xs text-slate-500">Mínimo {MIN_PLAYERS} jugadores.</p>
         </div>
-        <button
-          onClick={onBack}
-          className="px-3 py-2 rounded-lg bg-slate-800 text-white text-sm"
-        >
-          Inicio
-        </button>
+        <div className="flex gap-2">
+          <HowToPlayButton gameId="votacion" />
+          <button
+            onClick={onBack}
+            className="px-3 py-2 rounded-lg bg-slate-800 text-white text-sm"
+          >
+            Inicio
+          </button>
+        </div>
       </div>
 
       <div className="space-y-2 max-h-72 overflow-auto pr-1">

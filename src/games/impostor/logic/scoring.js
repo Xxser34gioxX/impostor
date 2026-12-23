@@ -14,13 +14,27 @@ export function applyRoundPoints(players, impostorIds, winner) {
   });
 }
 
+export function applyQuestionRoundPoints(players, impostorIds, winner) {
+  const impostorSet = new Set(impostorIds);
+  return players.map((player) => {
+    const gain =
+      winner === "players" ? 100 : impostorSet.has(player.id) ? 300 : 0;
+    return {
+      ...player,
+      points: player.points + gain,
+      lastGain: gain,
+    };
+  });
+}
+
 export function evaluateElimination({ totalPlayers, eliminatedCount, remainingImpostors, wasImpostor }) {
   const nextRemaining = wasImpostor ? remainingImpostors - 1 : remainingImpostors;
   const activePlayers = totalPlayers - eliminatedCount;
+  const remainingCitizens = activePlayers - nextRemaining;
 
   let winner = null;
   if (wasImpostor && nextRemaining === 0) winner = 'players';
-  else if (!wasImpostor && activePlayers <= nextRemaining) winner = 'impostors';
+  else if (nextRemaining > 0 && nextRemaining >= remainingCitizens) winner = 'impostors';
 
   return { nextRemaining, winner };
 }

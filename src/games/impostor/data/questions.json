@@ -1,0 +1,102 @@
+[
+  {
+    "normal": "¿Qué meterías en la mochila para una excursión?",
+    "impostor": "¿Qué meterías en la mochila para un día de playa?"
+  },
+  {
+    "normal": "¿Qué comida pedirías para cenar en casa?",
+    "impostor": "¿Qué comida pedirías para comer fuera?"
+  },
+  {
+    "normal": "¿Qué regalo elegirías para un amigo?",
+    "impostor": "¿Qué regalo elegirías para un familiar?"
+  },
+  {
+    "normal": "¿Qué película pondrías para una tarde tranquila?",
+    "impostor": "¿Qué película pondrías para una noche con amigos?"
+  },
+  {
+    "normal": "¿Qué objeto no debería faltar en una casa?",
+    "impostor": "¿Qué objeto no debería faltar en una cocina?"
+  },
+  {
+    "normal": "¿Qué superpoder elegirías para viajar?",
+    "impostor": "¿Qué superpoder elegirías para estudiar?"
+  },
+  {
+    "normal": "¿Qué lugar visitarías durante las vacaciones?",
+    "impostor": "¿Qué lugar visitarías durante un fin de semana libre?"
+  },
+  {
+    "normal": "¿Qué canción pondrías en una fiesta?",
+    "impostor": "¿Qué canción pondrías en un viaje en coche?"
+  },
+  {
+    "normal": "¿Qué pedirías en un restaurante italiano?",
+    "impostor": "¿Qué pedirías en un restaurante mexicano?"
+  },
+  {
+    "normal": "¿Qué aplicación usas para hablar con tus amigos?",
+    "impostor": "¿Qué aplicación usas para organizar planes?"
+  },
+  {
+    "normal": "¿Qué excusa pondrías para llegar tarde a una clase?",
+    "impostor": "¿Qué excusa pondrías para llegar tarde a una cena?"
+  },
+  {
+    "normal": "¿Qué objeto llevarías a una isla desierta?",
+    "impostor": "¿Qué objeto llevarías a un camping?"
+  },
+  {
+    "normal": "¿Qué actividad probarías por primera vez en vacaciones?",
+    "impostor": "¿Qué deporte probarías por primera vez en vacaciones?"
+  },
+  {
+    "normal": "¿Qué harías si te regalaran un día libre?",
+    "impostor": "¿Qué harías si te regalaran un fin de semana libre?"
+  },
+  {
+    "normal": "¿Qué famoso invitarías a cenar?",
+    "impostor": "¿Qué famoso invitarías a hacer un viaje?"
+  },
+  {
+    "normal": "¿Qué mentira contarías para escapar de una cita que va fatal?",
+    "impostor": "¿Qué excusa pondrías para terminar una cita que va fatal?",
+    "offensive": true
+  },
+  {
+    "normal": "¿Qué te daría más vergüenza que vieran en tu historial de búsqueda?",
+    "impostor": "¿Qué te daría más vergüenza que vieran en tu galería de fotos?",
+    "offensive": true
+  },
+  {
+    "normal": "¿Qué mensaje te arrepentirías de mandar de madrugada?",
+    "impostor": "¿Qué foto te arrepentirías de enviar de madrugada?",
+    "offensive": true
+  },
+  {
+    "normal": "¿Qué harías para disimular que has bebido demasiado en una fiesta?",
+    "impostor": "¿Qué harías para esconder que has bebido demasiado en una fiesta?",
+    "offensive": true
+  },
+  {
+    "normal": "¿Qué frase te daría más vergüenza decir en una primera cita?",
+    "impostor": "¿Qué pregunta te daría más vergüenza responder en una primera cita?",
+    "offensive": true
+  },
+  {
+    "normal": "¿Qué excusa pondrías para dejar plantada a una persona?",
+    "impostor": "¿Qué excusa pondrías para cancelar una cita a última hora?",
+    "offensive": true
+  },
+  {
+    "normal": "¿Qué cosa incómoda podría arruinar una noche de fiesta?",
+    "impostor": "¿Qué cosa incómoda podría arruinar una primera cita?",
+    "offensive": true
+  },
+  {
+    "normal": "¿Qué anécdota vergonzosa te costaría contar a tus amigos?",
+    "impostor": "¿Qué anécdota vergonzosa te costaría contar a tu familia?",
+    "offensive": true
+  }
+]
